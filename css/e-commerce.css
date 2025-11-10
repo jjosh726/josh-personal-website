@@ -1,0 +1,512 @@
+body {
+    margin: 0;
+    padding: 0;
+
+
+    height: 100vh;
+    width: 100vw;
+
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    color: aliceblue;
+
+    display: flex;
+    flex-direction: column;
+}
+
+html {
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    backdrop-filter: blur(20px);
+
+    border-bottom: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 50px rgba(240, 248, 255, 0.37);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    z-index: 99;
+}
+
+/* change navigation elements (ul and anchor tags) */
+nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: aliceblue;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(240, 248, 255, 0.342);
+    border-radius: 16px;
+
+    transition: .2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(240, 248, 255, 0.342);
+
+    padding: 10px 35px 10px 5px;
+}
+
+/* apply cool hover effects to svg */
+nav a svg {
+    transition: .2s ease;
+}
+
+nav a:hover svg {
+    transform: 
+        rotate(-45deg)
+        scale(2.0)
+        translate(-5px, -5px);
+    
+    fill: white;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 3em;
+    padding: 0;
+}
+
+/* controls section containing background image */
+section {
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}   
+
+section > img {
+    position: absolute;
+    object-fit: cover;
+
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+
+    height: 100%;
+    width: 100%;
+
+    z-index: -90;
+
+    filter: contrast(80%) sepia(50%) brightness(50%);
+}
+
+/* control design options container, allowing you to select shirt type and designs */
+.design-options-container {
+    width: 60%;
+    height: 100%;
+
+}
+
+fieldset {
+    width: 98%;
+    height: 98%;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    margin: auto;
+    border: 2px solid aliceblue;
+    border-radius: 1em;
+}
+
+legend {
+    text-align: center;
+}
+
+form {
+    animation: 
+        SlideUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        fadeIn 0.5s ease forwards;
+}
+
+@keyframes SlideUp {
+    0% {
+        opacity: 0;
+        transform: translate(0, 100%);
+    }100% {
+        opacity: 0.8;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fillWidth {
+    0% {
+        width: 0%;
+    } 100% {
+        width: 95%;
+    }
+}
+
+@keyframes fillHeight {
+    0% {
+        height: 0%;
+    } 100% {
+        height: 88%;
+    }
+}
+
+/* control shirt types container */
+.shirt-types-container {
+    opacity: 0;
+    box-sizing: border-box;
+
+    height: 35%;
+
+    animation: 
+        fillWidth 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards,
+        fadeIn 0.5s ease 0.3s forwards;
+}
+
+.shirt-type-radio-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.shirt {
+    opacity: 0;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    animation: 
+        fadeIn 1s ease calc(0.5s + calc(0.1s * var(--delay))) forwards;
+}
+
+.shirt label:has(img) {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 1em;
+    height: 8em;
+    
+    transition: .2s ease;
+}
+
+.shirt label:has(img):hover {
+    background-color: rgba(240, 248, 255, 0.311);
+    
+    filter: saturate(300%);
+}
+
+.shirt > div {
+    margin-left: -1em;
+}
+
+.shirt img {
+    box-sizing: border-box;
+
+    width: 90%;
+    height: 7em;
+    border-radius: 1em;
+
+    object-fit: cover;
+    object-position: 50% 20%;
+}
+
+/* control design selection container, allowing users to pick embroidery, logo etc. */
+.design-selection-container {
+    opacity: 0;
+    box-sizing: border-box;
+
+    height: 55%;
+
+    animation: 
+        fillWidth 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards,
+        fadeIn 0.5s ease 0.6s forwards;
+}
+
+.design-input-container {
+    width: 100%;
+    height: 90%;
+
+    display: flex;
+    flex-direction: row;
+}
+
+.design-types {
+    width: 60%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5em 0.5em;
+}
+
+.design-type {
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    animation: 
+        fadeIn 1s ease calc(0.7s + calc(0.1s * var(--delay))) forwards;
+}
+
+.design-type img {
+    box-sizing: border-box;
+
+    padding: 0.5em;
+    width: 100%;
+    height: 7em;
+
+    border-radius: 1em;
+    transition: .2s ease;
+    mask-image: linear-gradient(to bottom, white, rgba(0, 0, 0, 0.747));
+
+    cursor: pointer;
+}
+
+.design-type img:hover {
+    background-color: rgba(240, 248, 255, 0.311);
+    
+    filter: saturate(300%) sepia(80%);
+}
+
+.design-type p {
+    margin: 0;
+    text-align: center;
+}
+
+.input-container {
+    opacity: 0;
+    width: 35%;
+    margin: auto;
+
+    margin-top: 0.5em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    animation: fadeIn 1s ease 1.3s forwards;
+}
+
+.input-container select {
+    width: 100%;
+
+    border-radius: 0.5em;
+    border: solid 0.1em aliceblue;
+    background-color: rgba(240, 248, 255, 0.301);
+
+    height: 2em;
+
+    font-size: 1em;
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    color: aliceblue;
+}
+
+option {
+    background-color: rgb(139, 145, 150);
+}
+
+option:nth-of-type(even) {
+    background-color: rgb(124, 130, 136);
+}
+
+label {
+    opacity: 0.8;
+}
+
+/* control aside which contains checkout container */
+aside {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: 
+        SlideUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        fadeIn 0.5s ease forwards;
+}
+
+.checkout-container {
+    opacity: 0;
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+
+    margin: auto;
+
+    animation: 
+        fillHeight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards,
+        fadeIn 0.5s ease 0.8s forwards;
+}
+
+.shirt-types-container, .checkout-container, .design-selection-container {
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 50px rgba(240, 248, 255, 0.37);
+
+    border-radius: 1em;
+    padding: 1em;
+}
+
+.current-order-receipt {
+    box-sizing: border-box;
+    border-radius: 1em;
+    padding: 1em;
+    width: 98%;
+    height: 40%;
+    overflow-y: scroll;
+    background-color: rgba(181, 186, 190, 0.466);
+    margin: 1em auto;
+    border: 0.2em solid rgba(240, 248, 255, 0.274);
+}
+
+.current-order-receipt h1 {
+    margin: 0;
+}
+
+.receipt-area {
+    height: 90%;
+}
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+}
+
+.side-text {
+    text-align: right;
+    width: 30%;
+}
+.main-info-text {
+    width: 50%;
+}
+
+.main-info-text, .price-text {
+    color: aliceblue;
+    opacity: 0.8;
+}
+
+.price-text {
+    width: 15%;
+}
+
+.total-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.payment-button {
+    display: block;
+    box-sizing: border-box;
+    border-radius: 1em;
+
+    padding: 1em;
+    margin: 1em auto;
+    
+    width: 98%;
+    height: 10%;
+    
+    background-color: rgba(181, 186, 190, 0.466);
+    border: 0.2em solid rgba(240, 248, 255, 0.274);
+
+    font-size: 1em;
+    font-weight: bold;
+    font-family: 'Noto Sans';
+    color: aliceblue;
+
+    transition: .2s ease;
+}
+
+.payment-button:hover, .apply-discount-button:hover {
+    background-color: rgba(240, 248, 255, 0.5);
+}
+
+.apply-discount-button {
+    display: none;
+    box-sizing: border-box;
+    border-radius: 1em;
+
+    padding: 0.5em;
+    width: 100%;
+
+    margin: 0 auto;
+    
+    background-color: rgba(181, 186, 190, 0.466);
+    border: 0.2em solid rgba(240, 248, 255, 0.274);
+
+    font-size: 1em;
+    font-weight: bold;
+    font-family: 'Noto Sans';
+    color: aliceblue;
+}
+
+.table-container {
+    overflow: scroll;
+    overflow-x: hidden;
+    height: 40%;
+    width: 98%;
+
+    margin: 0 auto;
+
+    border: 0.1em solid aliceblue;
+}
+table {
+    width: 100%;
+    margin: 0 auto;
+    background-color: rgba(181, 186, 190, 0.466);
+    font-size: 0.8em;
+}
+
+table, td, tr, th {
+    border: 0.2em solid rgba(240, 248, 255, 0.274);
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.1em 0.4em;
+}
+
+td {
+    font-weight: normal;
+}
+
+.background-animation {
+    animation: backgroundFlash 1s ease forwards;
+}
+
+@keyframes backgroundFlash  {
+    0% {
+        background-color: rgb(136, 247, 147);
+    } 100% {
+        background-color: rgba(181, 186, 190, 0.466);
+    }
+}

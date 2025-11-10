@@ -1,0 +1,437 @@
+/* set color palette, along with aliceblue as base color for fonts */
+:root {
+    --primary-blue: rgb(83, 83, 124);
+}
+/* reset the body and give grid layout */
+body {
+    margin: 0;
+    padding: 0;
+
+    height: 100vh;
+
+    overflow-y: hidden;
+    overflow-x: hidden;
+
+
+    display: grid;
+    grid-template-rows: 1fr 12fr;
+
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    color: aliceblue;
+}
+
+html {
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* .black-screen {
+    position: absolute;
+    height: 100vh;
+    width: 100vw;
+
+    background-color: black;
+
+    z-index: 9000;
+    pointer-events: none;
+} */
+
+/* design navigation bar and add blur*/
+nav {
+    backdrop-filter: blur(20px);
+
+    border-bottom: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 50px rgba(240, 248, 255, 0.37);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* change navigation elements (ul and anchor tags) */
+nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: aliceblue;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(240, 248, 255, 0.342);
+    border-radius: 16px;
+
+    transition: .2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(240, 248, 255, 0.342);
+
+    padding: 10px 35px 10px 5px;
+}
+
+/* apply cool hover effects to svg */
+nav a svg {
+    transition: .2s ease;
+}
+
+nav a:hover svg {
+    transform: 
+        rotate(-45deg)
+        scale(2.0)
+        translate(-5px, -5px);
+    
+    fill: white;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 3em;
+    padding: 0;
+}
+
+/* change name container */
+/* .name-container {
+    font-family: 'merriweather';
+    font-style: italic;
+    font-size: 3em;
+    font-weight: bold;
+
+    letter-spacing: -0.07em;
+    transition: .2s ease;
+}
+
+.name-container:hover {
+    transform: scale(1.33) rotate(-10deg);
+} */
+
+/* control background */
+section img {
+    position: absolute;
+    object-fit: cover;
+
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+
+    height: 100%;
+    width: 100%;
+
+    z-index: -90;
+
+    filter: contrast(80%) sepia(50%) brightness(50%);
+}
+
+/* control section */
+section {
+    width: 60%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+}
+/* change the css of full name */
+.main-text-container {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    letter-spacing: -0.02em;
+    line-height: 1;
+
+    scale: 1.2;
+}
+
+.main-text-container h1 {
+    position: relative;
+
+    font-family: 'Monsieur La Doulaise', cursive;
+    font-size: 15em;
+
+    color: var(--primary-blue);
+    text-shadow: 
+        1px 1px 0 aliceblue,
+        -1px 1px 0 aliceblue,
+        1px -1px 0 aliceblue,
+        -1px -1px 0 aliceblue;
+
+    margin: 0;
+
+    animation: 
+        slideInLeft 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+        breathe 1s alternate 1s infinite;
+}
+
+.main-text-container h1::before {
+    content: '';
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    bottom: 0;
+
+    background: radial-gradient( 
+        ellipse 70% 80% at 50% 50%,
+        rgba(187, 216, 241, 0.349) 30%, 
+        transparent 60%
+    );
+
+    transform: rotate(-15deg) scale(1.2);
+
+    z-index: -2;
+}
+
+.main-text-container h3 {
+    font-family: 'Noto Sans';
+    font-style: italic;
+    font-size: 3em;
+    letter-spacing: -0.1em;
+
+    color: var(--primary-blue);
+    text-shadow: 
+        1px 1px 0 aliceblue,
+        -1px 1px 0 aliceblue,
+        1px -1px 0 aliceblue,
+        -1px -1px 0 aliceblue
+    ;
+
+    margin-top: -1em;
+    margin-left: 3em;
+
+    animation: 
+        slideInRight 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+        breathe 1s alternate 1s infinite;
+
+    z-index: -1;
+}
+
+@keyframes slideInLeft {
+    0% {
+        transform: translateX(-100%);
+        scale: 0.5;
+        opacity: 0;
+    } 100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        scale: 0.5;
+        opacity: 0;
+    } 100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes breathe {
+    100% {
+        scale: 1.02;
+    }
+}
+
+/* control CSS of tags */
+.tags-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+.tags-container h4 {
+    background-color: var(--primary-blue);
+    padding: 5px 20px;
+    border: solid 1px aliceblue;
+    border-radius: 16px;
+    opacity: 0.6;
+}
+
+/* add special image elements as psuedo elements */
+.main-text-container::after {
+    content: url('../images/index/star-element.png');
+
+    position: absolute;
+
+    transform-origin: bottom left;
+    transform: scale(0.3) translate(5%, -100%) rotate(-10deg);
+
+    filter: contrast(150%) drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.384));
+
+    z-index: -3;
+
+    opacity: 0;
+
+    animation: 
+        appearIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s forwards,
+        breathe 1s alternate 1.2s infinite;
+}
+
+.main-text-container::before {
+    content: url('../images/index/star-element-2.png');
+
+    position: absolute;
+
+    transform-origin: top right;
+    transform: scale(0.3) translate(30%, 60%) rotate(-10deg);
+
+    filter: contrast(120%) drop-shadow(0px 0px 20px rgba(0, 0, 0, 0.384));
+
+    z-index: -3;
+
+    opacity: 0;
+
+    animation: 
+        appearIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s forwards,
+        breathe 1s alternate 1.2s infinite;
+}
+
+@keyframes appearIn {
+    0% {
+        opacity: 0;
+        scale: .6;
+    } 100% {
+        opacity: 1;
+    }
+}
+
+
+/* change visit my profile button of landing page */
+.side-text-container {
+    margin-right: 5em;
+}
+.side-text-container button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: transparent;
+    backdrop-filter: blur(20px);
+
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    font-size: 1.2em;
+
+    color: aliceblue;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(240, 248, 255, 0.342);
+    border-radius: 16px;
+    transition: .2s ease;
+}
+
+.side-text-container button svg {
+    fill: aliceblue;
+
+    transition: .5s ease;
+}
+
+.side-text-container button a {
+    color: aliceblue;
+    text-decoration: none;
+}
+.side-text-container button:hover {
+    background-color: rgba(240, 248, 255, 0.342);
+
+    padding: 10px 35px 10px 5px;
+}
+
+.side-text-container button:hover svg {
+    transform: scale(3) translate(280%, -10%) rotate(-10deg);
+}
+
+/* Mobile S design */
+@media (max-width: 320px) {
+    nav,
+    section{
+        width: 120vw;
+    } 
+
+    section img {
+        width: 120vw;
+        height: 200vh;
+    }
+}
+
+@media (max-width: 425px) {
+    nav,
+    section{
+        width: 120vw;
+    } 
+
+    section img {
+        width: 120vw;
+        height: 200vh;
+    }
+}
+
+@media (max-width: 1000px) {
+    nav,
+    section{
+        width: 100vw;
+    } 
+
+    section img {
+        width: 100vw;
+        height: 200vh;
+    }
+}
+
+@media (min-width: 320px) and (max-width: 1000px) {
+
+    section {
+        width: 100%;
+        align-items: center;
+    }
+    
+    nav {
+        justify-content: center;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+
+    .name-container {
+        display: none;
+    }
+
+    .main-text-container {
+        scale: 1;
+    }
+    
+    .side-text-container {
+        margin-right: 0;
+    }
+
+    li a {
+        font-size: 0.7em;
+        
+        padding: 10px 10px;
+    }
+
+    nav a:hover {
+        background-color: rgba(240, 248, 255, 0.342);
+
+        padding: 10px 20px 10px 0px;
+    }
+
+
+}

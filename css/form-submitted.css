@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    padding: 0;
+
+
+    height: 100vh;
+    width: 100vw;
+
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    color: aliceblue;
+
+    display: flex;
+    flex-direction: column;
+}
+
+html {
+    overflow: hidden;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    backdrop-filter: blur(20px);
+
+    border-bottom: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 50px rgba(240, 248, 255, 0.37);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+/* change navigation elements (ul and anchor tags) */
+nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: aliceblue;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(240, 248, 255, 0.342);
+    border-radius: 16px;
+
+    transition: .2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(240, 248, 255, 0.342);
+
+    padding: 10px 35px 10px 5px;
+}
+
+/* apply cool hover effects to svg */
+nav a svg {
+    transition: .2s ease;
+}
+
+nav a:hover svg {
+    transform: 
+        rotate(-45deg)
+        scale(2.0)
+        translate(-5px, -5px);
+    
+    fill: white;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 3em;
+    padding: 0;
+}
+
+/* controls section containing background image */
+section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}   
+
+section > img {
+    position: absolute;
+    object-fit: cover;
+
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+
+    height: 100%;
+    width: 100%;
+
+    z-index: -90;
+
+    filter: contrast(80%) sepia(50%) brightness(50%);
+}
+
+/* control article containing form submission successful */
+article {
+    opacity: 0;
+    margin: auto;
+    box-sizing: border-box;
+
+    width: 75%;
+
+    backdrop-filter: blur(20px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 10px rgba(240, 248, 255, 0.37);
+    border-radius: 1em;
+
+    padding: 1em;
+    animation: riseUp 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes riseUp {
+    0% {
+        opacity: 0;
+        transform: translate(0, 100%);
+    } 100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+article img {
+    width: 30%;
+    height: 10em;
+    border: 2px solid rgba(240, 248, 255, 0.342);
+    box-shadow: 0px 0px 10px rgba(240, 248, 255, 0.144);
+    border-radius: 1em;
+}
+
+article .info-recieved {
+    box-sizing: border-box;
+    width: 75%;
+
+    background-color: rgba(240, 248, 255, 0.167);
+    border-radius: 1em;
+    border: 2px solid rgba(240, 248, 255, 0.411);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+
+    padding: 2em;
+    margin: auto;
+}
+
+article h1 {
+    margin-bottom: 1em;
+    margin-top: 0;
+}
+
+article h3 {
+    width: 72%;
+
+    letter-spacing: -0.05em;
+    margin: 0;
+    opacity: 0.7;
+}
+
+.info-container {
+    display: flex;
+    border-bottom: 3px solid rgba(240, 248, 255, 0.216);
+}
+
+.info-container:last-of-type {
+    border: none;
+}
+
+.info-title {
+    width: 30%;
+}
+
+.info-text {
+    width: 70%;
+    font-weight: normal;
+    letter-spacing: -0.05em;
+}
+
+article a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+
+    font-family: 'Noto Sans';
+    font-weight: bold;
+    font-size: 1em;
+    margin: 1em;
+
+    color: aliceblue;
+    background-color: transparent;
+
+    padding: 10px 20px;
+    border: 1px solid rgba(240, 248, 255, 0.342);
+    border-radius: 16px;
+
+    transition: .2s ease;
+}
+
+
+article a:hover {
+    background-color: rgba(240, 248, 255, 0.342);
+}
+
+.button-container {
+    display: flex;
+}

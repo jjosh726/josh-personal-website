@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store - Josh Jonathan Jones</title>
+
+    <link rel="shortcut icon" href="images/main-logo-2.png" type="image/x-icon">
+    <!-- Importing different fonts (Noto Sans, Cossette Titre, and Monsieur La Doulaise) -->
+    <!-- by default, set all fonts to noto sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cossette+Titre:wght@400;700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Monsieur+La+Doulaise&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- External CSS files -->
+    <link rel="stylesheet" href="css/e-commerce.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e3e3e3"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 118q-48-38-104-59t-116-21q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-60 0-116 21t-104 59ZM280-494Z"/></svg>
+                Home Page</a>
+            </li>
+            <li><a href="aboutme.html">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e3e3e3"><path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Zm247-350Z"/></svg>
+                About Me</a>
+            </li>
+            <li><a href="e-commerce.html">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e3e3e3"><path d="M80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm126-240h594v-480H160v525l46-45Zm-46 0v-480 480Z"/></svg>
+                Personal Merch</a>
+            </li>
+            <li><a href="form.html">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="#e3e3e3"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                Details Form</a>
+            </li>
+        </ul>
+    </nav>
+
+    <section>
+        <img class="background-image" src="images/main-background.jpg" alt="green-background-image">
+
+        <form class="design-options-container">
+            <fieldset>
+                <legend>Customize your shirt with us!</legend>
+                <div class="shirt-types-container">
+                    Select type of shirt below:
+
+                    <div class="shirt-type-radio-container">
+                        <div class="shirt" style="--delay: 1;">
+                            <label for="teeShirt"><img src="images/e-commerce/tee-shirt.webp" alt="tee-shirt"></label>
+                            <div>
+                                <input class="js-shirt-radio" type="radio" name="shirt" value="teeShirt" id="teeShirt">
+                                <label for="teeShirt">Tee Shirt (RM 20)</label>
+                            </div>
+                        </div>
+
+                        <div class="shirt" style="--delay: 2;">
+                            <label for="poloShirt"><img src="images/e-commerce/polo-shirt.webp" alt="polo-shirt"></label>
+                            
+                            <div>
+                                <input class="js-shirt-radio" type="radio" name="shirt" value="poloShirt" id="poloShirt">
+                                <label for="poloShirt">Shirt (RM 25)</label>
+                            </div>
+                        </div>
+
+                        <div class="shirt" style="--delay: 3;">
+                            <label for="buttonUp"><img src="images/e-commerce/button-up.webp" alt="button-up"></label>
+                            
+                            <div>
+                                <input class="js-shirt-radio" type="radio" name="shirt" value="buttonUp" id="buttonUp">
+                                <label for="buttonUp">Button Up (RM 35)</label>
+                            </div>
+                        </div>
+
+                        <div class="shirt" style="--delay: 4;">
+                            <label for="hoodie"><img src="images/e-commerce/hoodie.webp" alt="hoodie"></label>
+                            
+                            <div>
+                                <input class="js-shirt-radio" type="radio" name="shirt" value="hoodie" id="hoodie">
+                                <label for="hoodie">Hoodie (RM 75)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="design-selection-container">
+                    Select Design Below:
+                    <div class="design-input-container">
+                        <div class="design-types">
+                            <div class="design-type" style="--delay: 1;">
+                                <img src="images/e-commerce/design-1.jpg" alt="">
+                                <p>Design 1</p>
+                            </div>
+                            <div class="design-type" style="--delay: 2;">
+                                <img src="images/e-commerce/design-2.jpg" alt="">
+                                <p>Design 2</p>
+                            </div>
+                            <div class="design-type" style="--delay: 3;">
+                                <img src="images/e-commerce/design-3.jpg" alt="">
+                                <p>Design 3</p>
+                            </div>
+                            <div class="design-type" style="--delay: 4;">
+                                <img src="images/e-commerce/design-4.jpg" alt="">
+                                <p>Design 4</p>
+                            </div>
+                            <div class="design-type" style="--delay: 5;">
+                                <img src="images/e-commerce/design-5.jpg" alt="">
+                                <p>Design 5</p>
+                            </div>
+                            <div class="design-type" style="--delay: 6;">
+                                <img src="images/e-commerce/design-6.jpg" alt="">
+                                <p>Design 6</p>
+                            </div>
+                        </div>
+
+                        <div class="input-container">
+                            <div>
+                                <label for="design-type">Please select your design:</label>
+                                <select class="js-design-select" name="design-type" id="design-type">
+                                    <option value="design1">Design 1 (RM 50)</option>
+                                    <option value="design2">Design 2 (RM 70)</option>
+                                    <option value="design3">Design 3 (RM 45)</option>
+                                    <option value="design4" disabled>Design 4 (RM 50)</option>
+                                    <option value="design5">Design 5 (RM 60)</option>
+                                    <option value="design6">Design 6 (RM 30)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <input class="js-embroidery-checkbox" type="checkbox" name="embroidery" id="embroidery">
+                                <label for="embroidery">Include Embroidery (RM 10)</label>
+                            </div>
+                            <div>
+                                <input class="js-logo-checkbox" type="checkbox" name="logo" id="logo">
+                                <label for="logo">Include Logo (RM25)</label>
+    
+                                <br>
+    
+                                <input type="file" name="logo" id="logo">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+        <aside>
+            <div class="checkout-container">
+                Checkout Section
+
+                <div class="receipt-area js-receipt-area">
+                    <div class="current-order-receipt js-current-order-receipt">
+                        <h1>Your Current Order:</h1>
+    
+                        <div class="receipt-line">
+                            <div class="side-text">Shirt Type:</div>
+                            <div class="main-info-text">Tee Shirt</div>
+                            <div class="price-text">RM 25.00</div>
+                        </div>
+                    </div>
+                    <button class="payment-button js-payment-button">Proceed to Payment</button>
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th colspan="2">Apparel</th>
+                                    <th colspan="2">Inclusions</th>
+                                    <th colspan="3">Pricings</th>
+                                </tr>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Shirt Type</th>
+                                    <th>Design Type</th>
+                                    <th>Logo</th>
+                                    <th>Embroidery</th>
+                                    <th>Discount Applied</th>
+                                    <th>Price w/o Discount</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+    
+                            </tbody>
+                        </table>
+                    </div>
+                    <h1 class="js-please-pay-total">Please Pay: RM 0.00</h1>
+                </div>
+            </div>
+        </aside>
+    </section>
+    
+    <script src="js/e-commerce.js"></script>
+</body>
+</html>
